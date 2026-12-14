@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فرصة - FORSA | منصة الوظائف والحرف العربية</title>
+
+  <!-- خط Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- أيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- ملف التنسيقات -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- الهيدر وشريط التنقل -->
+  <header class="main-header">
+    <div class="container header-container">
+      <!-- الشعار -->
+      <a href="#" class="brand-logo" onclick="navigateTo('home'); return false;">
+        <div class="logo-text-group">
+          <span class="logo-ar">فرصة</span>
+          <span class="logo-en">FORSA</span>
+        </div>
+        <div class="logo-icon-wrap">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+            <path d="M12 44C12 24 28 12 48 12" stroke="#0d5bb8" stroke-width="5" stroke-linecap="round"/>
+            <path d="M42 7L50 12L44 19" stroke="#0d5bb8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="33" cy="24" r="6" fill="#1778e8"/>
+            <path d="M21 48C22 37 27 33 33 33C39 33 44 37 45 48" fill="#0d5bb8"/>
+            <path d="M27 36L43 22" stroke="#1778e8" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </a>
+
+      <!-- روابط التنقل -->
+      <nav class="main-nav" id="mainNav">
+        <button class="nav-link active" data-page="home" onclick="navigateTo('home')">
+          <i class="fa-solid fa-house"></i>
+          <span>الرئيسية</span>
+        </button>
+        <button class="nav-link" data-page="jobs" onclick="navigateTo('jobs')">
+          <i class="fa-solid fa-briefcase"></i>
+          <span>الوظائف</span>
+        </button>
+        <button class="nav-link" data-page="workers" onclick="navigateTo('workers')">
+          <i class="fa-solid fa-users"></i>
+          <span>العمال</span>
+        </button>
+        <button class="nav-link" data-page="employers" onclick="navigateTo('employers')">
+          <i class="fa-solid fa-building"></i>
+          <span>أصحاب العمل</span>
+        </button>
+        <button class="nav-link hidden" data-page="applicants" onclick="navigateTo('applicants')">
+          <i class="fa-solid fa-user-check"></i>
+          <span>المقدمون</span>
+        </button>
+        <button class="nav-link hidden" data-page="business" onclick="navigateTo('business')">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>الباقات والأعمال</span>
+        </button>
+        <button class="nav-link" data-page="about" onclick="navigateTo('about')">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>عن المنصة</span>
+        </button>
+        <button class="nav-link" data-page="contact" onclick="navigateTo('contact')">
+          <i class="fa-solid fa-envelope"></i>
+          <span>تواصل معنا</span>
+        </button>
+      </nav>
+
+      <!-- أزرار الدخول والحساب -->
+      <div class="auth-actions" id="authActions">
+        <button class="btn-signup" onclick="openAuthModal('register')">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>إنشاء حساب</span>
+        </button>
+        <button class="btn-login" onclick="openAuthModal('login')">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>تسجيل الدخول</span>
+        </button>
+      </div>
+
+      <!-- قائمة المستخدم والإعدادات بعد تسجيل الدخول -->
+      <div class="user-menu hidden" id="userMenu">
+        <button class="btn-dashboard" id="dashboardSwitchBtn" onclick="openRoleDashboard()">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span id="roleBadgeText">لوحة التحكم</span>
+        </button>
+
+        <!-- زر الإعدادات والملف الشخصي -->
+        <div class="settings-dropdown-wrap">
+          <button class="user-pill settings-trigger" onclick="toggleSettingsDropdown(event)">
+            <img id="navUserAvatar" src="" alt="صورة المستخدم" class="nav-avatar hidden" />
+            <i class="fa-solid fa-user-check" id="navDefaultUserIcon"></i>
+            <span id="loggedUserName">مستخدم</span>
+            <i class="fa-solid fa-gear gear-spin"></i>
+          </button>
+
+          <div class="settings-dropdown hidden" id="settingsDropdown">
+            <div class="dropdown-user-header">
+              <strong id="dropdownUserName">اسم المستخدم</strong>
+              <span id="dropdownUserRole">عامل / صاحب عمل</span>
+            </div>
+            <button onclick="openSettingsModal('profile')">
+              <i class="fa-solid fa-camera"></i>
+              <span>تغيير الصورة الشخصية</span>
+            </button>
+            <button onclick="openSettingsModal('location')">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>تغيير المكان والبيانات</span>
+            </button>
+            <button onclick="openRoleDashboard(); closeSettingsDropdown();">
+              <i class="fa-solid fa-sliders"></i>
+              <span>إعدادات العمل واللوحة</span>
+            </button>
+            <hr />
+            <button class="danger-item" onclick="logoutUser()">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+              <span>تسجيل الخروج</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- زر القائمة للموبايل -->
+      <button class="mobile-menu-btn" onclick="toggleMobileNav()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 1. الصفحة الرئيسية ==================== -->
+  <main id="page-home" class="page-section active">
+    <section class="hero-section">
+      <div class="hero-bg-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-text-box">
+          <div class="hero-pill-tag">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>منصة موثوقة بالتحقق من الهوية ومقر العمل</span>
+          </div>
+          <h1 class="hero-title">فرصة ..</h1>
+          <h2 class="hero-subtitle">الشغل المناسب ليك أقرب مما تتخيل</h2>
+          <p class="hero-desc">ابحث عن وظيفة، اعرض مهارتك، أو اطلب عامل في منطقتك بسهولة</p>
+        </div>
+
+        <div class="hero-visual-box">
+          <img
+            src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80"
+            alt="فريق عمل وحرفيين"
+            class="hero-workers-img"
+          />
+        </div>
+      </div>
+
+      <!-- شريط البحث العائم -->
+      <div class="container search-bar-wrapper">
+        <form class="floating-search-bar" onsubmit="handleHeroSearch(event)">
+          <div class="search-input-group main-input">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="heroKeyword" placeholder="ابحث عن وظيفة أو حرفة..." />
+          </div>
+
+          <div class="search-select-group">
+            <select id="heroCity">
+              <option value="">المدينة / المركز</option>
+              <option value="المنصورة - الدقهلية">المنصورة - الدقهلية</option>
+              <option value="مدينة نصر - القاهرة">مدينة نصر - القاهرة</option>
+              <option value="الزقازيق - الشرقية">الزقازيق - الشرقية</option>
+              <option value="الإسكندرية">الإسكندرية</option>
+              <option value="الجيزة">الجيزة</option>
+              <option value="طنطا - الغربية">طنطا - الغربية</option>
+            </select>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+
+          <div class="search-select-group">
+            <select id="heroWorkType">
+              <option value="">نوع العمل</option>
+              <option value="دوام كامل">دوام كامل</option>
+              <option value="عمل جزئي">عمل جزئي</option>
+              <option value="باليومية">باليومية</option>
+            </select>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+
+          <button type="submit" class="btn-search-now">
+            <span>بحث الآن</span>
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- أقسام العمل الأكثر طلباً -->
+    <section class="categories-section">
+      <div class="container">
+        <div class="section-header-line">
+          <h3>أقسام العمل الأكثر طلباً</h3>
+          <span class="blue-dash"></span>
+        </div>
+
+        <div class="categories-strip">
+          <button class="category-card" onclick="filterByCategory('سباكة')">
+            <div class="cat-icon"><i class="fa-solid fa-wrench"></i></div>
+            <span>سباكة</span>
+          </button>
+          <button class="category-card" onclick="filterByCategory('كهرباء')">
+            <div class="cat-icon"><i class="fa-solid fa-bolt"></i></div>
+            <span>كهرباء</span>
+          </button>
+          <button class="category-card" onclick="filterByCategory('نقاشة')">
+            <div class="cat-icon"><i class="fa-solid fa-paint-roller"></i></div>
+            <span>نقاشة</span>
+          </button>
+          <button class="category-card" onclick="filterByCategory('حدادة')">
+            <div class="cat-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+            <span>حدادة</span>
+          </button>
+          <button class="category-card" onclick="filterByCategory('نجارة')">
+            <div class="cat-icon"><i class="fa-solid fa-hammer"></i></div>
+            <span>نجارة</span>
+          </button>
+          <button class="category-card" onclick="filterByCategory('تكييف')">
+            <div class="cat-icon"><i class="fa-regular fa-snowflake"></i></div>
+            <span>تكييف</span>
+          </button>
+          <button class="category-card" onclick="filterByCategory('سيراميك')">
+            <div class="cat-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <span>سيراميك</span>
+          </button>
+          <button class="category-card" onclick="filterByCategory('دليفري')">
+            <div class="cat-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <span>دليفري</span>
+          </button>
+          <button class="category-card" onclick="filterByCategory('أمن')">
+            <div class="cat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <span>أمن</span>
+          </button>
+          <button class="category-card" onclick="filterByCategory('نظافة')">
+            <div class="cat-icon"><i class="fa-solid fa-broom"></i></div>
+            <span>نظافة</span>
+          </button>
+          <button class="category-card" onclick="filterByCategory('بوفيه')">
+            <div class="cat-icon"><i class="fa-solid fa-mug-hot"></i></div>
+            <span>بوفيه</span>
+          </button>
+          <button class="category-card" onclick="filterByCategory('عمال مصانع')">
+            <div class="cat-icon"><i class="fa-solid fa-industry"></i></div>
+            <span>عمال مصانع</span>
+          </button>
+          <button class="category-more-card" onclick="navigateTo('jobs')">
+            <span>والمزيد من الحرف والمهن ...</span>
+            <div class="more-arrow-circle">
+              <i class="fa-solid fa-arrow-left"></i>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشبكة الرئيسية -->
+    <section class="main-grid-section">
+      <div class="container home-three-columns">
+        <!-- لماذا تختار فرصة -->
+        <aside class="why-forsa-card">
+          <h3>لماذا تختار فرصة ؟</h3>
+          <ul class="why-list">
+            <li>
+              <i class="fa-solid fa-circle-check"></i>
+              <span>فرص عمل حقيقية وموثوقة</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle-check"></i>
+              <span>تحديد المكان بدقة</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle-check"></i>
+              <span>لجميع المستويات والخبرات</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle-check"></i>
+              <span>دعم ومساعدة على مدار الساعة</span>
+            </li>
+          </ul>
+
+          <button class="btn-join-now" onclick="openAuthModal('register')">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>انضم إلينا الآن</span>
+          </button>
+
+          <div class="skyline-silhouette"></div>
+        </aside>
+
+        <!-- وظائف جديدة -->
+        <div class="new-jobs-panel">
+          <div class="panel-top-bar">
+            <div class="panel-title">
+              <i class="fa-solid fa-briefcase"></i>
+              <h3>وظائف جديدة</h3>
+            </div>
+            <button class="link-view-all" onclick="navigateTo('jobs')">
+              <span>عرض جميع الوظائف</span>
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+          </div>
+
+          <div id="homeJobsContainer" class="jobs-list-stack"></div>
+        </div>
+
+        <!-- تصفية سريعة -->
+        <aside class="left-sidebar-stack">
+          <div class="quick-filter-card">
+            <div class="filter-header">
+              <i class="fa-solid fa-filter"></i>
+              <h3>تصفية سريعة</h3>
+            </div>
+
+            <div class="filter-group">
+              <label for="sidebarGovernorate">المحافظة</label>
+              <div class="select-box">
+                <select id="sidebarGovernorate">
+                  <option value="">كل المحافظات</option>
+                  <option value="الدقهلية">الدقهلية</option>
+                  <option value="القاهرة">القاهرة</option>
+                  <option value="الشرقية">الشرقية</option>
+                  <option value="الإسكندرية">الإسكندرية</option>
+                  <option value="الجيزة">الجيزة</option>
+                  <option value="الغربية">الغربية</option>
+                </select>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label>نوع العمل</label>
+              <label class="checkbox-row">
+                <span>دوام كامل</span>
+                <input type="checkbox" value="دوام كامل" class="work-type-chk" />
+              </label>
+              <label class="checkbox-row">
+                <span>عمل جزئي</span>
+                <input type="checkbox" value="عمل جزئي" class="work-type-chk" />
+              </label>
+            </div>
+
+            <button class="btn-apply-filter" onclick="applySidebarFilters()">
+              <i class="fa-solid fa-filter"></i>
+              <span>تطبيق الفلاتر</span>
+            </button>
+          </div>
+
+          <div class="nearest-opportunity-card" onclick="navigateTo('jobs')">
+            <div class="nearest-info">
+              <div class="pin-circle">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <h4>فرصتك الأقرب</h4>
+                <p>في منطقتك</p>
+              </div>
+            </div>
+            <div class="nearest-map-icon">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- شريط المميزات السفلي -->
+    <section class="features-strip">
+      <div class="container features-grid">
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <div>
+            <h4>فرص عمل متنوعة</h4>
+            <p>وظائف - حرف - عمالة يومية</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fa-solid fa-hand-pointer"></i></div>
+          <div>
+            <h4>سهولة الاستخدام</h4>
+            <p>واجهة بسيطة وسهلة</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <h4>أمان وموثوقية</h4>
+            <p>بياناتك في أمان</p>
+          </div>
+        </div>
+        <div class="feature-item" onclick="navigateTo('contact')" style="cursor:pointer;">
+          <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+          <div>
+            <h4>تواصل معنا</h4>
+            <p>نحن دائماً في خدمتك</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 2. صفحة الوظائف ==================== -->
+  <section id="page-jobs" class="page-section">
+    <div class="container inner-page-wrap">
+      <div class="inner-page-header">
+        <div>
+          <h2><i class="fa-solid fa-briefcase"></i> الوظائف المتاحة</h2>
+          <p>تصفح أحدث فرص العمل والحرف المتاحة في مختلف المحافظات</p>
+        </div>
+        <button class="btn-secondary-outline" onclick="resetAllFilters()">
+          <i class="fa-solid fa-rotate-right"></i>
+          <span>إعادة ضبط البحث</span>
+        </button>
+      </div>
+      <div id="allJobsContainer" class="jobs-list-stack"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. صفحة العمال ==================== -->
+  <section id="page-workers" class="page-section">
+    <div class="container inner-page-wrap">
+      <div class="inner-page-header">
+        <div>
+          <h2><i class="fa-solid fa-users"></i> دليل العمال والحرفيين</h2>
+          <p>تظهر هنا ملفات العمال والحرفيين الموثقين بعد تفعيل ملفهم المهني</p>
+        </div>
+        <button class="btn-primary-solid" id="workersRegisterCta" onclick="openAuthModal('register', 'worker')">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>سجل كعامل الآن</span>
+        </button>
+      </div>
+      <div id="workersContainer" class="empty-state-box"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. صفحة أصحاب العمل ==================== -->
+  <section id="page-employers" class="page-section">
+    <div class="container inner-page-wrap">
+      <div class="inner-page-header">
+        <div>
+          <h2><i class="fa-solid fa-building"></i> بوابة أصحاب العمل</h2>
+          <p>انشر إعلان وظيفتك وتواصل مباشرة مع العمال والحرفيين الموثقين</p>
+        </div>
+        <button class="btn-primary-solid" data-employer-guest-only onclick="openAuthModal('register', 'employer')">
+          <i class="fa-solid fa-plus"></i>
+          <span>سجل كصاحب عمل</span>
+        </button>
+      </div>
+
+      <div class="empty-state-box">
+        <div class="empty-icon"><i class="fa-solid fa-briefcase"></i></div>
+        <h3>ابدأ بنشر أول فرصة عمل</h3>
+        <p>سجل حسابك مع توثيق مقر العمل والبريد الإلكتروني لنشر الوظائف وإدارة المتقدمين بسهولة.</p>
+        <button class="btn-primary-solid" onclick="openAuthModal('login', 'employer')">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>الدخول كصاحب عمل</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4.5 صفحة المقدمون (لصاحب العمل فقط) ==================== -->
+  <section id="page-applicants" class="page-section">
+    <div class="container inner-page-wrap">
+      <div class="inner-page-header">
+        <div>
+          <h2><i class="fa-solid fa-user-check"></i> المقدمون على وظائفك</h2>
+          <p>استعرض العروض التي رفعتها وتاريخ كل عرض، واطلع على المتقدمين وخبراتهم لقبولهم أو رفضهم</p>
+        </div>
+        <button class="btn-secondary-outline" onclick="openRoleDashboard()">
+          <i class="fa-solid fa-plus-circle"></i>
+          <span>نشر وظيفة جديدة</span>
+        </button>
+      </div>
+      <div id="applicantsPageContainer" class="jobs-list-stack"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. صفحة نموذج العمل والباقات (Business Model) ==================== -->
+  <section id="page-business" class="page-section">
+    <div class="container inner-page-wrap">
+      <div class="inner-page-header">
+        <div>
+          <h2><i class="fa-solid fa-chart-line"></i> نموذج العمل والباقات - FORSA Business</h2>
+          <p>حلول متكاملة للشركات وأصحاب الورش والمصانع لضمان أسرع توظيف بأعلى موثوقية</p>
+        </div>
+      </div>
+
+      <div class="business-plans-grid">
+        <div class="plan-card">
+          <span class="plan-tag">للأفراد والورش الصغيرة</span>
+          <h3>الباقة الأساسية</h3>
+          <div class="plan-price">مجاناً <span>/ شهرياً</span></div>
+          <ul class="plan-features">
+            <li><i class="fa-solid fa-circle-check"></i> نشر حتى 3 وظائف شهرياً</li>
+            <li><i class="fa-solid fa-circle-check"></i> استقبال طلبات العمال والموافقة عليها</li>
+            <li><i class="fa-solid fa-circle-check"></i> شات مباشر مع المتقدمين المقبولين</li>
+            <li><i class="fa-solid fa-circle-check"></i> توثيق البريد ومقر العمل</li>
+          </ul>
+          <button class="btn-secondary-outline full-width" onclick="openAuthModal('register', 'employer')">
+            ابدأ الآن مجاناً
+          </button>
+        </div>
+
+        <div class="plan-card featured-plan">
+          <div class="popular-ribbon">الأكثر طلباً للشركات</div>
+          <span class="plan-tag">للمصانع والمقاولين</span>
+          <h3>باقة الأعمال المميزة (Pro)</h3>
+          <div class="plan-price">299 ج.م <span>/ شهرياً</span></div>
+          <ul class="plan-features">
+            <li><i class="fa-solid fa-circle-check"></i> نشر عدد غير محدود من الوظائف</li>
+            <li><i class="fa-solid fa-circle-check"></i> تثبيت الإعلانات في أعلى الصفحة الرئيسية</li>
+            <li><i class="fa-solid fa-circle-check"></i> شارة <strong>صاحب عمل موثق</strong> لزيادة ثقة العمال</li>
+            <li><i class="fa-solid fa-circle-check"></i> أولوية الظهور في نتائج البحث بالمحافظة</li>
+          </ul>
+          <button class="btn-primary-solid full-width" onclick="upgradeToProPlan()">
+            <i class="fa-solid fa-crown"></i>
+            <span>تفعيل باقة الأعمال المميزة</span>
+          </button>
+        </div>
+
+        <div class="plan-card">
+          <span class="plan-tag">للحرفيين والمستقلين</span>
+          <h3>توثيق الحرفي المحترف</h3>
+          <div class="plan-price">49 ج.م <span>/ شهرياً</span></div>
+          <ul class="plan-features">
+            <li><i class="fa-solid fa-circle-check"></i> مراجعة البطاقة الشخصية ومنح شارة التوثيق</li>
+            <li><i class="fa-solid fa-circle-check"></i> ظهور ملفك في مقدمة دليل العمال</li>
+            <li><i class="fa-solid fa-circle-check"></i> إشعارات فورية بالوظائف في منطقتك</li>
+            <li><i class="fa-solid fa-circle-check"></i> عمولة 0% على أجرك اليومي أو الشهري</li>
+          </ul>
+          <button class="btn-secondary-outline full-width" onclick="openAuthModal('register', 'worker')">
+            انضم كحرفي موثق
+          </button>
+        </div>
+      </div>
+
+      <!-- ملخص مصادر الدخل للمشروع -->
+      <div class="revenue-summary-card">
+        <h3><i class="fa-solid fa-coins"></i> مصادر الإيرادات ونموذج الربح في منصة فرصة</h3>
+        <div class="about-pillars">
+          <div class="pillar-item">
+            <i class="fa-solid fa-bullhorn"></i>
+            <h4>1. الإعلانات المميزة (Featured Jobs)</h4>
+            <p>تمييز إعلان الوظيفة في صدارة نتائج البحث لسرعة الوصول لأفضل الحرفيين.</p>
+          </div>
+          <div class="pillar-item">
+            <i class="fa-solid fa-building-shield"></i>
+            <h4>2. اشتراكات الشركات والمقاولين</h4>
+            <p>باقات شهرية لأصحاب المصانع وشركات المقاولات التي تحتاج عمالة مستمرة.</p>
+          </div>
+          <div class="pillar-item">
+            <i class="fa-solid fa-award"></i>
+            <h4>3. شارات التوثيق والثقة</h4>
+            <p>نظام تحقق مزدوج (البطاقة الشخصية + مقر العمل) لرفع معدل التوظيف الآمن.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. صفحة عن المنصة ==================== -->
+  <section id="page-about" class="page-section">
+    <div class="container inner-page-wrap">
+      <div class="about-card">
+        <h2><i class="fa-solid fa-circle-info"></i> عن منصة فرصة - FORSA</h2>
+        <p>
+          <strong>فرصة</strong> هي منصة عربية تهدف إلى ربط العمال والحرفيين وأصحاب المهارات الفنية بأصحاب العمل والشركات والأفراد في أقرب نطاق جغرافي وبأبسط خطوات ممكنة.
+        </p>
+        <div class="about-pillars">
+          <div class="pillar-item">
+            <i class="fa-solid fa-handshake"></i>
+            <h4>تواصل مباشر</h4>
+            <p>ربط مباشر وشات فوري بين العامل وصاحب العمل بعد القبول.</p>
+          </div>
+          <div class="pillar-item">
+            <i class="fa-solid fa-location-crosshairs"></i>
+            <h4>نطاق جغرافي دقيق</h4>
+            <p>البحث حسب المحافظة والمدينة ونوع العمل.</p>
+          </div>
+          <div class="pillar-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <h4>تخصصات متنوعة</h4>
+            <p>تشمل السباكة، الكهرباء، النقاشة، الحدادة، النجارة، التكييف، وغيرها.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. صفحة تواصل معنا ==================== -->
+  <section id="page-contact" class="page-section">
+    <div class="container inner-page-wrap">
+      <div class="contact-card">
+        <h2><i class="fa-solid fa-envelope"></i> تواصل معنا</h2>
+        <p>للاستفسارات أو الدعم الفني، أرسل رسالتك وسنرد عليك في أقرب وقت.</p>
+        <form class="contact-form" onsubmit="handleContactSubmit(event)">
+          <div class="form-row">
+            <label>الاسم الكامل</label>
+            <input type="text" required placeholder="أدخل اسمك" />
+          </div>
+          <div class="form-row">
+            <label>البريد الإلكتروني أو وسيلة التواصل</label>
+            <input type="text" required placeholder="أدخل بريدك الإلكتروني" />
+          </div>
+          <div class="form-row">
+            <label>الرسالة</label>
+            <textarea rows="4" required placeholder="اكتب رسالتك هنا..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary-solid">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>إرسال الرسالة</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. واجهة العامل (Worker Dashboard) ==================== -->
+  <section id="page-worker-dashboard" class="page-section">
+    <div class="container inner-page-wrap">
+      <div class="dashboard-banner worker-banner">
+        <div class="banner-user-flex">
+          <img id="workerDashAvatar" src="" alt="" class="dash-avatar hidden" />
+          <div>
+            <span class="role-tag"><i class="fa-solid fa-helmet-safety"></i> حساب عامل / حرفي</span>
+            <h2 id="workerWelcomeTitle">أهلاً بك في لوحة العامل</h2>
+            <p id="workerSubLocation">حدد حرفتك ومنطقتك وتصفح الوظائف المناسبة لك</p>
+          </div>
+        </div>
+        <div class="banner-actions-group">
+          <button class="btn-white-pill" onclick="openSettingsModal('profile')">
+            <i class="fa-solid fa-gear"></i>
+            <span>إعدادات الحساب</span>
+          </button>
+          <button class="btn-white-pill" onclick="navigateTo('jobs')">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>تصفح الوظائف</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dashboard-two-cols">
+        <!-- بيانات ملف العامل -->
+        <div class="dash-card">
+          <h3><i class="fa-solid fa-id-card"></i> تحديث ونشر ملفك المهني</h3>
+          <form id="workerProfileForm" onsubmit="saveWorkerProfile(event)" class="dash-form">
+            <div class="form-row">
+              <label>التخصص / الحرفة</label>
+              <select id="workerCraftSelect" required>
+                <option value="">اختر الحرفة</option>
+                <option value="سباكة">سباكة</option>
+                <option value="كهرباء">كهرباء</option>
+                <option value="نقاشة">نقاشة</option>
+                <option value="حدادة">حدادة</option>
+                <option value="نجارة">نجارة</option>
+                <option value="تكييف">تكييف</option>
+                <option value="سيراميك">سيراميك</option>
+                <option value="دليفري">دليفري</option>
+                <option value="أمن">أمن</option>
+                <option value="نظافة">نظافة</option>
+                <option value="بوفيه">بوفيه</option>
+                <option value="عمال مصانع">عمال مصانع</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>المحافظة / المدينة</label>
+              <input type="text" id="workerCityInput" placeholder="مثال: المنصورة - الدقهلية" required />
+            </div>
+            <div class="form-row">
+              <label>رقم الهاتف / الموبايل</label>
+              <input type="tel" id="workerPhoneInput" placeholder="مثال: 01012345678" />
+            </div>
+            <div class="form-row">
+              <label>نبذة عن خبرتك</label>
+              <textarea id="workerBioInput" rows="3" placeholder="اكتب ملخصاً بسيطاً عن مهاراتك..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary-solid">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>حفظ ونشر ملفي في دليل العمال</span>
+            </button>
+          </form>
+
+          <!-- طلباتي وحالة القبول والشات -->
+          <div style="margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+            <h3><i class="fa-solid fa-comments"></i> طلباتي والمحادثات المفتوحة</h3>
+            <div id="workerApplicationsList" class="jobs-list-stack"></div>
+          </div>
+        </div>
+
+        <!-- الوظائف المتاحة للتقديم -->
+        <div class="dash-card">
+          <h3><i class="fa-solid fa-briefcase"></i> الوظائف المتاحة حالياً</h3>
+          <div id="workerJobsFeed" class="jobs-list-stack"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. واجهة صاحب العمل (Employer Dashboard) ==================== -->
+  <section id="page-employer-dashboard" class="page-section">
+    <div class="container inner-page-wrap">
+      <div class="dashboard-banner employer-banner">
+        <div class="banner-user-flex">
+          <img id="employerDashAvatar" src="" alt="" class="dash-avatar hidden" />
+          <div>
+            <span class="role-tag"><i class="fa-solid fa-building"></i> حساب صاحب عمل</span>
+            <h2 id="employerWelcomeTitle">أهلاً بك في لوحة صاحب العمل</h2>
+            <p id="employerSubLocation">أضف إعلانات الوظائف، راجع المتقدمين، وابدأ المحادثة مع المقبولين</p>
+          </div>
+        </div>
+        <div class="banner-actions-group">
+          <button class="btn-white-pill" onclick="openSettingsModal('profile')">
+            <i class="fa-solid fa-gear"></i>
+            <span>إعدادات الحساب</span>
+          </button>
+          <button class="btn-white-pill" onclick="navigateTo('business')">
+            <i class="fa-solid fa-crown"></i>
+            <span>ترقية الباقة</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dashboard-two-cols">
+        <!-- نموذج نشر وظيفة جديدة -->
+        <div class="dash-card">
+          <h3><i class="fa-solid fa-plus-circle"></i> نشر وظيفة جديدة</h3>
+          <form id="publishJobForm" onsubmit="publishNewJob(event)" class="dash-form">
+            <div class="form-row">
+              <label>عنوان الوظيفة</label>
+              <input type="text" id="jobTitleInput" placeholder="مثال: مطلوب فني كهرباء" required />
+            </div>
+            <div class="form-row">
+              <label>القسم / الحرفة</label>
+              <select id="jobCategoryInput" required>
+                <option value="">اختر القسم</option>
+                <option value="سباكة">سباكة</option>
+                <option value="كهرباء">كهرباء</option>
+                <option value="نقاشة">نقاشة</option>
+                <option value="حدادة">حدادة</option>
+                <option value="نجارة">نجارة</option>
+                <option value="تكييف">تكييف</option>
+                <option value="سيراميك">سيراميك</option>
+                <option value="دليفري">دليفري</option>
+                <option value="أمن">أمن</option>
+                <option value="نظافة">نظافة</option>
+                <option value="بوفيه">بوفيه</option>
+                <option value="عمال مصانع">عمال مصانع</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>المدينة والمحافظة</label>
+              <input type="text" id="jobLocationInput" placeholder="مثال: المنصورة - الدقهلية" required />
+            </div>
+            <div class="form-row">
+              <label>نوع العمل</label>
+              <select id="jobTypeInput" required>
+                <option value="دوام كامل">دوام كامل</option>
+                <option value="عمل جزئي">عمل جزئي</option>
+                <option value="باليومية">باليومية</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>تفاصيل الأجر</label>
+              <input type="text" id="jobPayInput" placeholder="مثال: 350 جنيه باليومية / 6000 شهرياً" required />
+            </div>
+            <div class="form-row">
+              <label>صورة توضيحية للعمل أو الموقع (اختياري / مستحسن)</label>
+              <label class="file-upload-box" for="jobImageInput">
+                <i class="fa-solid fa-image"></i>
+                <span id="jobImageFileName">اختر صورة لمكان العمل أو طبيعة الشغل</span>
+                <input type="file" id="jobImageInput" accept="image/*" onchange="handleFilePreview(this, 'jobImageFileName', 'jobImagePreview')" />
+              </label>
+              <img id="jobImagePreview" class="image-upload-preview hidden" alt="معاينة صورة العمل" />
+            </div>
+            <div class="form-row">
+              <label>وصف الوظيفة والمتطلبات</label>
+              <textarea id="jobDescInput" rows="3" placeholder="اكتب تفاصيل العمل المطلوبة..." required></textarea>
+            </div>
+            <label class="checkbox-row featured-toggle-row">
+              <span><i class="fa-solid fa-star" style="color:#f59e0b;"></i> تمييز الإعلان في أعلى الوظائف (باقة Pro)</span>
+              <input type="checkbox" id="jobFeaturedInput" />
+            </label>
+            <button type="submit" class="btn-primary-solid" id="publishJobBtn">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>نشر الوظيفة الآن</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- الوظائف التي قمت بنشرها وإدارة المتقدمين -->
+        <div class="dash-card">
+          <h3><i class="fa-solid fa-list-check"></i> الوظائف المنشورة وإدارة المتقدمين</h3>
+          <div id="employerJobsList" class="jobs-list-stack"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== نافذة تسجيل الدخول / إنشاء حساب / OTP ==================== -->
+  <div id="authModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeAuthModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- خطوة 1: نموذج التسجيل أو الدخول -->
+      <div id="authFormStep">
+        <div class="modal-tabs">
+          <button id="tabLogin" class="modal-tab active" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+          <button id="tabRegister" class="modal-tab" onclick="switchAuthTab('register')">إنشاء حساب</button>
+        </div>
+
+        <form onsubmit="handleAuthSubmit(event)" class="auth-form">
+          <p class="role-select-label">حدد نوع الحساب للمتابعة:</p>
+          <div class="role-selector-grid">
+            <label class="role-option">
+              <input type="radio" name="accountRole" value="worker" checked onchange="toggleRoleRegisterFields()" />
+              <div class="role-card-box">
+                <i class="fa-solid fa-helmet-safety"></i>
+                <strong>عامل / حرفي</strong>
+                <span>أبحث عن فرصة عمل</span>
+              </div>
+            </label>
+
+            <label class="role-option">
+              <input type="radio" name="accountRole" value="employer" onchange="toggleRoleRegisterFields()" />
+              <div class="role-card-box">
+                <i class="fa-solid fa-building"></i>
+                <strong>صاحب عمل</strong>
+                <span>أريد نشر وظيفة وطلب عمال</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- حقول إضافية تظهر عند إنشاء حساب جديد -->
+          <div id="registerExtraFields" class="register-extra-stack hidden">
+            <div class="form-row">
+              <label>الاسم الكامل / اسم النشاط</label>
+              <input type="text" id="authFullName" placeholder="أدخل الاسم الكامل" />
+            </div>
+
+            <div class="form-row">
+              <label>المكان (المحافظة - المدينة / العنوان)</label>
+              <input type="text" id="authLocation" placeholder="مثال: المنصورة - حي الجامعة" />
+            </div>
+
+            <div class="form-row">
+              <label>رقم الهاتف / الموبايل</label>
+              <input type="tel" id="authPhone" placeholder="مثال: 01012345678" />
+            </div>
+
+            <!-- حقول خاصة بالعامل فقط -->
+            <div id="workerOnlyRegFields" class="register-extra-stack">
+              <div class="form-row">
+                <label>الحرفة / التخصص</label>
+                <select id="authWorkerCraft">
+                  <option value="">اختر حرفتك</option>
+                  <option value="سباكة">سباكة</option>
+                  <option value="كهرباء">كهرباء</option>
+                  <option value="نقاشة">نقاشة</option>
+                  <option value="حدادة">حدادة</option>
+                  <option value="نجارة">نجارة</option>
+                  <option value="تكييف">تكييف</option>
+                  <option value="سيراميك">سيراميك</option>
+                  <option value="دليفري">دليفري</option>
+                  <option value="أمن">أمن</option>
+                  <option value="نظافة">نظافة</option>
+                  <option value="بوفيه">بوفيه</option>
+                  <option value="عمال مصانع">عمال مصانع</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label>نبذة عن خبرتك (تظهر لصاحب العمل عند التقديم)</label>
+                <textarea id="authWorkerBio" rows="2" placeholder="مثال: خبرة 5 سنوات في أعمال الصيانة والتركيب"></textarea>
+              </div>
+              <div class="form-row">
+                <label>صورة البطاقة الشخصية (للتوثيق والأمان)</label>
+                <label class="file-upload-box" for="workerIdCardInput">
+                  <i class="fa-solid fa-id-card"></i>
+                  <span id="workerIdCardName">ارفع صورة البطاقة الشخصية</span>
+                  <input type="file" id="workerIdCardInput" accept="image/*" onchange="handleFilePreview(this, 'workerIdCardName', 'workerIdPreview')" />
+                </label>
+                <img id="workerIdPreview" class="image-upload-preview hidden" alt="معاينة البطاقة" />
+              </div>
+            </div>
+
+            <!-- حقول خاصة بصاحب العمل فقط -->
+            <div id="employerOnlyRegFields" class="register-extra-stack hidden">
+              <div class="form-row">
+                <label>صورة مقر العمل / المحل / الشركة</label>
+                <label class="file-upload-box" for="employerPlaceInput">
+                  <i class="fa-solid fa-store"></i>
+                  <span id="employerPlaceName">ارفع صورة لمكان العمل</span>
+                  <input type="file" id="employerPlaceInput" accept="image/*" onchange="handleFilePreview(this, 'employerPlaceName', 'employerPlacePreview')" />
+                </label>
+                <img id="employerPlacePreview" class="image-upload-preview hidden" alt="معاينة مقر العمل" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>البريد الإلكتروني (Gmail)</label>
+            <input type="email" id="authEmail" required placeholder="name@gmail.com" />
+          </div>
+
+          <div class="form-row">
+            <label>كلمة المرور</label>
+            <input type="password" id="authPassword" required placeholder="••••••••" />
+          </div>
+
+          <button type="submit" class="btn-primary-solid full-width" id="authSubmitBtn">
+            <span>تسجيل الدخول</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- خطوة 2: التحقق من كود البريد الإلكتروني لصاحب العمل -->
+      <div id="otpVerificationStep" class="otp-step-box hidden">
+        <div class="otp-icon-circle">
+          <i class="fa-solid fa-envelope-circle-check"></i>
+        </div>
+        <h3>تأكيد البريد الإلكتروني لصاحب العمل</h3>
+        <p id="otpTargetEmailText">تم إرسال رمز التحقق المكون من 6 أرقام إلى بريدك الإلكتروني</p>
+
+        <div class="otp-demo-alert" id="otpDemoHint"></div>
+
+        <form onsubmit="verifyEmployerOtp(event)" class="otp-form">
+          <div class="otp-inputs-grid" dir="ltr">
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-box" required />
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-box" required />
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-box" required />
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-box" required />
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-box" required />
+            <input type="text" maxlength="1" inputmode="numeric" class="otp-box" required />
+          </div>
+
+          <button type="submit" class="btn-primary-solid full-width">
+            <i class="fa-solid fa-check-double"></i>
+            <span>تأكيد الرمز وتفعيل الحساب</span>
+          </button>
+
+          <button type="button" class="btn-secondary-outline full-width" onclick="resendEmployerOtp()">
+            <i class="fa-solid fa-rotate"></i>
+            <span>إعادة إرسال الرمز</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة إعدادات الحساب والملف الشخصي ==================== -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeSettingsModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h3 class="modal-heading"><i class="fa-solid fa-user-gear"></i> إعدادات الحساب والملف الشخصي</h3>
+
+      <form onsubmit="saveAccountSettings(event)" class="auth-form">
+        <div class="avatar-settings-center">
+          <img id="settingsAvatarPreview" src="https://ui-avatars.com/api/?name=Forsa&background=0d5bb8&color=fff" alt="الصورة الشخصية" class="settings-avatar-img" />
+          <label class="btn-secondary-outline" for="settingsAvatarInput" style="cursor:pointer;">
+            <i class="fa-solid fa-camera"></i>
+            <span>تغيير الصورة الشخصية</span>
+            <input type="file" id="settingsAvatarInput" accept="image/*" style="display:none;" onchange="previewSettingsAvatar(this)" />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>الاسم المعروض</label>
+          <input type="text" id="settingsNameInput" required />
+        </div>
+
+        <div class="form-row">
+          <label>المكان (المحافظة / المدينة)</label>
+          <input type="text" id="settingsLocationInput" placeholder="مثال: المنصورة - الدقهلية" required />
+        </div>
+
+        <div class="form-row">
+          <label>رقم الهاتف / الموبايل</label>
+          <input type="tel" id="settingsPhoneInput" placeholder="مثال: 01012345678" />
+        </div>
+
+        <div class="form-row" id="settingsCraftRow">
+          <label>التخصص / الحرفة</label>
+          <select id="settingsCraftInput">
+            <option value="">اختر الحرفة</option>
+            <option value="سباكة">سباكة</option>
+            <option value="كهرباء">كهرباء</option>
+            <option value="نقاشة">نقاشة</option>
+            <option value="حدادة">حدادة</option>
+            <option value="نجارة">نجارة</option>
+            <option value="تكييف">تكييف</option>
+            <option value="سيراميك">سيراميك</option>
+            <option value="دليفري">دليفري</option>
+            <option value="أمن">أمن</option>
+            <option value="نظافة">نظافة</option>
+            <option value="بوفيه">بوفيه</option>
+            <option value="عمال مصانع">عمال مصانع</option>
+          </select>
+        </div>
+
+        <div class="form-row" id="settingsBusinessRow" style="display:none;">
+          <label>اسم المنشأة أو العمل</label>
+          <input type="text" id="settingsBusinessInput" placeholder="مثال: ورشة النور للأعمال الفنية" />
+        </div>
+
+        <button type="submit" class="btn-primary-solid full-width" id="saveSettingsBtn">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <span>حفظ التغييرات</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة المحادثة المباشرة (Chat Modal) ==================== -->
+  <div id="chatModal" class="modal-backdrop hidden">
+    <div class="modal-box chat-modal-box">
+      <button class="modal-close" onclick="closeChatModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="chat-header">
+        <div class="chat-partner-avatar">
+          <i class="fa-solid fa-comments"></i>
+        </div>
+        <div>
+          <h4 id="chatPartnerName">محادثة العمل</h4>
+          <span id="chatJobSubtitle">تفاصيل الوظيفة</span>
+        </div>
+        <div style="margin-right:auto;flex-shrink:0;">
+        <button type="button" id="chatBlockBtn" class="btn-danger-outline hidden" onclick="blockActiveChat()" title="حظر وإغلاق الشات نهائياً">
+          <i class="fa-solid fa-ban"></i>
+          <span>حظر وإغلاق الشات</span>
+        </button>
+        </div>
+      </div>
+
+      <div id="chatBlockedNotice" class="chat-blocked-notice hidden">
+        <i class="fa-solid fa-ban"></i>
+        <span>تم حظر وإغلاق هذه المحادثة من قِبل صاحب العمل، ولا يمكن فتحها أو إرسال رسائل مرة أخرى.</span>
+      </div>
+      <div id="chatMessagesContainer" class="chat-messages-area"></div>
+
+      <form id="chatInputForm" onsubmit="sendChatMessage(event)" class="chat-input-form">
+        <input type="text" id="chatMessageInput" placeholder="اكتب رسالتك للاتفاق على تفاصيل الشغل..." required />
+        <button type="submit" class="btn-primary-solid">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة ملف العامل (Worker Profile Modal) ==================== -->
+  <div id="workerProfileModal" class="modal-backdrop hidden">
+    <div class="modal-box worker-profile-modal-box">
+      <button class="modal-close" onclick="closeWorkerProfileModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="worker-profile-header">
+        <img id="vpAvatar" src="" alt="صورة العامل" class="vp-avatar-img" />
+        <h3 id="vpName">اسم العامل</h3>
+        <div class="vp-badges-row">
+          <span id="vpCraft" class="badge-new">الحرفة</span>
+          <span id="vpVerifiedBadge" class="badge-verified hidden"><i class="fa-solid fa-id-card"></i> هوية موثقة</span>
+        </div>
+      </div>
+
+      <div class="worker-profile-details">
+        <div class="vp-detail-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <small>المكان / المحافظة</small>
+            <strong id="vpLocation">غير محدد</strong>
+          </div>
+        </div>
+        <div class="vp-detail-item">
+          <i class="fa-solid fa-phone"></i>
+          <div>
+            <small>رقم الهاتف</small>
+            <strong id="vpPhone">غير مضاف</strong>
+          </div>
+          <a id="vpCallLink" href="#" class="btn-secondary-outline hidden" style="margin-right:auto;padding:5px 12px;font-size:12px;">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>اتصال</span>
+          </a>
+        </div>
+        <div class="vp-detail-item vp-bio-box">
+          <i class="fa-solid fa-briefcase"></i>
+          <div>
+            <small>الخبرة والمهارات</small>
+            <p id="vpBio">لا توجد نبذة إضافية.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="vp-actions-footer">
+        <button id="vpChatBtn" type="button" class="btn-primary-solid full-width">
+          <i class="fa-solid fa-comments"></i>
+          <span>بدء شات مباشر</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة الدفع للباقات (Vodafone Cash) ==================== -->
+  <div id="planPaymentModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closePlanPaymentModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h3 class="modal-heading"><i class="fa-solid fa-crown"></i> تفعيل باقة الأعمال</h3>
+      <div class="otp-demo-alert" style="margin-bottom:14px;">
+        <div>الباقة المختارة: <strong id="paymentPlanName">باقة الأعمال</strong> (<span id="paymentPlanPrice"></span>)</div>
+        <div style="margin-top:6px;">حوّل المبلغ على فودافون كاش رقم: <strong id="paymentWalletNumber" dir="ltr"></strong></div>
+      </div>
+
+      <form onsubmit="submitPlanPaymentRequest(event)" class="auth-form">
+        <div class="form-row">
+          <label>رقم المحفظة المحوّل منها أو رقم العملية</label>
+          <input type="text" id="paymentTxInput" placeholder="أدخل رقم الموبايل أو كود العملية" required />
+        </div>
+        <button type="submit" class="btn-primary-solid full-width">
+          <i class="fa-solid fa-check"></i>
+          <span>تأكيد طلب التفعيل</span>
+        </button>
+        <a id="paymentWhatsappLink" href="#" target="_blank" rel="noopener" class="btn-secondary-outline full-width" style="text-decoration:none;">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>إرسال إيصال التحويل عبر واتساب</span>
+        </a>
+      </form>
+    </div>
+  </div>
+
+  <!-- إشعار عائم -->
+  <div id="toastNotification" class="toast-msg hidden"></div>
+
+  <!-- ملف الجافاسكريبت -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
